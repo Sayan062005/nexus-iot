@@ -64,6 +64,12 @@ fi
 "$CLI" pcb export gerbers --board-plot-params -o "$OUT/gerbers" "$BOARD"
 "$CLI" pcb export drill -o "$OUT/drill" "$BOARD"
 "$CLI" pcb export step -o "$OUT/exports/board.step" "$BOARD"
+# Pick-and-place position output is the assembly-coordinate deliverable (CPL).
+if grep -q -- '--format' "$OUT/checks/pos-help.txt" && grep -q -- '--units' "$OUT/checks/pos-help.txt"; then
+  "$CLI" pcb export pos --format csv --units mm --side both -o "$OUT/exports/positions.csv" "$BOARD"
+else
+  echo "WARNING: installed KiCad position exporter lacks expected CSV/mm options; CPL export skipped." >&2
+fi
 
 {
   echo "KiCad version: $(cat "$OUT/kicad-version.txt")"
@@ -74,6 +80,7 @@ fi
   echo "Gerber files: $(find "$OUT/gerbers" -type f | wc -l | tr -d ' ')"
   echo "Drill files: $(find "$OUT/drill" -type f | wc -l | tr -d ' ')"
   echo "STEP model: $(test -s "$OUT/exports/board.step" && echo EXPORTED || echo MISSING)"
+  echo "Pick-and-place positions: $(test -s "$OUT/exports/positions.csv" && echo EXPORTED || echo SKIPPED_OR_MISSING)"
   echo "STATUS: REVIEW_REQUIRED — exports are not a fabrication approval."
 } | tee "$OUT/release-summary.txt"
 
