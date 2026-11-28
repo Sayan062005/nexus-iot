@@ -1,0 +1,33 @@
+{
+  "project": "REPLACE_WITH_PROJECT_NAME",
+  "board_revision": "A",
+  "schematic_revision": "A",
+  "firmware_commit": null,
+  "kicad_version": null,
+  "release_status": "PRELIMINARY",
+  "erc": {
+    "status": "NOT_RUN",
+    "report": null
+  },
+  "drc": {
+    "status": "NOT_RUN",
+    "report": null
+  },
+  "simulation": {
+    "status": "NOT_RUN",
+    "evidence": []
+  },
+  "hardware_tests": {
+    "status": "NOT_RUN",
+    "evidence": []
+  },
+  "manufacturing_exports": {
+    "status": "NOT_RUN",
+    "files": []
+  },
+  "human_approval": {
+    "status": "PENDING",
+    "reviewer": null,
+    "date": null
+  }
+}
