@@ -1,0 +1,37 @@
+{
+  "interface": {
+    "capabilities": [
+      "Code",
+      "Data analysis"
+    ],
+    "category": "Developer Tools",
+    "displayName": "NEXUS IoT",
+    "developerName": "SAYAN ROY DEE",
+    "shortDescription": "Universal PCB & electronics engineering copilot",
+    "longDescription": "Design simple to advanced PCBs across analog, digital, mixed-signal, power, RF, high-speed, embedded and industrial domains. Generate editable KiCad artifacts and verify with evidence.",
+    "defaultPrompt": [
+      "Design any PCB I describe, independently make non-critical decisions, generate editable KiCad files and verify with evidence.",
+      "Review my schematic, PCB layout, BOM, power, RF or high-speed design."
+    ]
+  },
+  "name": "nexus-iot",
+  "version": "0.6.0",
+  "description": "A multidisciplinary electronics engineering copilot for universal PCB design, KiCad automation, embedded systems, RF, power electronics and hardware validation.",
+  "author": {
+    "name": "SAYAN ROY DEE"
+  },
+  "keywords": [
+    "analog PCB",
+    "digital PCB",
+    "mixed-signal PCB",
+    "power electronics PCB",
+    "RF PCB",
+    "high-speed PCB",
+    "FPGA PCB",
+    "audio PCB",
+    "industrial PCB",
+    "flex PCB",
+    "universal PCB design"
+  ],
+  "skills": "./skills"
+}
