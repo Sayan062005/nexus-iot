@@ -2,64 +2,55 @@
 
 **A multidisciplinary electronics engineering copilot for universal PCB design, embedded systems, RF, power electronics, robotics and hardware validation.**
 
-NEXUS IoT is built to support a wide range of electronics projects—from simple adapter and breakout boards to complex analog, digital, mixed-signal, power, RF, high-speed, FPGA, embedded and industrial designs.
+Current plugin source release: **v0.7.2**. The ChatGPT plugin remains a private user-scoped plugin. This public repository publishes source and engineering workflows; it does not make the plugin publicly installable.
 
-> Current source release: **v0.7.0**. The ChatGPT plugin itself is currently a private user-scoped plugin; this public repository publishes its source files and engineering workflows. Publishing this repository does not make the ChatGPT plugin publicly installable.
+## Five-phase engineering lifecycle
 
-## Capabilities
+| Phase | Workflow | Main files |
+|---|---|---|
+| 1. KiCad project engineering | Inspect projects, run ERC/DRC, generate BOM/netlist and manufacturing outputs | `skills/kicad-project-engineer/`, `tooling/kicad-ci/` |
+| 2. Hardware verification | Requirements-to-test matrix, safe bring-up, risk register and measurement evidence | `skills/hardware-verification-engineer/`, `templates/verification/` |
+| 3. Circuit simulation | SPICE model provenance, analyses, logs and reproducibility | `skills/circuit-simulation-engineer/`, `templates/simulation/` |
+| 4. Manufacturing release | Gerber/drill/BOM/CPL/STEP inspection, candidate packaging and human approval | `skills/manufacturing-release-engineer/`, `tooling/kicad-ci/package-candidate.sh` |
+| 5. Lifecycle traceability | Revisions, requirement traceability, tests, risks, approvals and release evidence | `skills/engineering-lifecycle-orchestrator/`, `templates/release/` |
 
-- Universal PCB design workflow across analog, digital, mixed-signal, power, RF, high-speed and embedded domains.
-- Requirements, architecture, component research, calculations, BOM, schematic, footprint and layout guidance.
-- KiCad project workflow for violation-aware ERC/DRC, BOM/netlist exports, Gerber/drill outputs and STEP export from existing project files.
-- ESP32, LoRa/LoRaWAN, sensor intelligence, IoT command-center and robotics specialist workflows.
-- Engineering validation, system integration testing, evidence tracking and safety review.
+See [docs/ROADMAP.md](docs/ROADMAP.md) for current status and definition of done.
 
-## Repository contents
+## KiCad automation
 
-| Path | Purpose |
-|---|---|
-| `.codex-plugin/` | Plugin metadata for Codex-compatible packaging |
-| `plugin.json` | Plugin manifest and metadata |
-| `skills/` | NEXUS specialist engineering workflows |
-| `.github/workflows/` | GitHub Actions workflow for KiCad checks |
-| `tooling/kicad-ci/` | Local KiCad ERC/DRC runner and instructions |
-| `hardware/` | Reserved for actual hardware design projects |
-| `firmware/` | Reserved for actual embedded firmware projects |
-| `docs/` | Project notes and status |
-
-## Getting started
-
-1. Browse the relevant workflow under `skills/`.
-2. Use the NEXUS IoT plugin in ChatGPT if you have access to the private plugin.
-3. For PCB work, provide board purpose, supply, interfaces, dimensions, operating environment, target EDA and fabrication constraints.
-4. Review designs against manufacturer datasheets and applicable standards.
-5. Run KiCad ERC/DRC and the required independent engineering and physical tests before fabrication or deployment.
-
-## KiCad checks
-
-The runner checks an existing root schematic and PCB using `kicad-cli`. It does **not** generate a schematic, route a board or prove electrical correctness.
+Run ERC/DRC on an existing project:
 
 ```bash
 ./tooling/kicad-ci/run-checks.sh path/to/root.kicad_sch path/to/board.kicad_pcb build/kicad-reports
 ```
 
-The GitHub Actions workflow expects exactly one root `.kicad_sch` and one `.kicad_pcb` in `hardware/pcb/`. Add a real KiCad project there before expecting the workflow to pass.
+Run checks and exports:
+
+```bash
+./tooling/kicad-ci/build-release.sh path/to/root.kicad_sch path/to/board.kicad_pcb build/kicad-release
+```
+
+Package an existing candidate after reviewing the generated files:
+
+```bash
+./tooling/kicad-ci/package-candidate.sh build/kicad-release project-name rev-A
+```
+
+The scripts do not generate or route a PCB. They require real KiCad files and compatible installed CLI features. Export success is not fabrication approval.
 
 ## Engineering limitations
 
-- Generated designs are not automatically tested or fabrication-ready.
-- ERC/DRC success does not establish electrical correctness, RF compliance, thermal adequacy, mechanical fit or physical functionality.
-- Simulation is not a substitute for bench testing.
-- High-voltage, mains, high-energy battery, high-current, RF, medical and safety-critical projects require qualified review and appropriate laboratory/compliance testing.
-- No certification or regulatory approval is claimed without valid evidence.
+Generated does not mean tested. ERC/DRC does not prove circuit correctness, RF compliance, thermal adequacy, mechanical fit or physical operation. Simulation is not bench testing. A manufacturing candidate is not approval for fabrication. High-voltage, mains, high-energy battery, high-current, RF, medical and safety-critical designs require qualified review and applicable testing.
 
-See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for what is and is not included.
+No completed reference PCB, deployable firmware, physical test result or certification is claimed by this repository.
+
+## Project documents
+
+- [Plugin source README](plugin/README.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
 
 ## Plugin
 
-The ChatGPT plugin is maintained separately and is currently private:
-[Open NEXUS IoT plugin](https://chatgpt.com/plugins/plugins_6b0ac0a6ac9c8191934bfdc9cba64336)
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Include reproducible steps, source references, tool versions and verification evidence with engineering changes.
+[Open NEXUS IoT in ChatGPT](https://chatgpt.com/plugins/plugins_6b0ac0a6ac9c8191934bfdc9cba64336)
