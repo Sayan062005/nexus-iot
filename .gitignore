@@ -1,0 +1,33 @@
+# KiCad local/generated files
+*-backups/
+*.lck
+*.kicad_prl
+*.kicad_wks~
+fp-info-cache
+sym-lib-table.backup
+fp-lib-table.backup
+
+# Build/test output
+/build/
+/dist/
+/out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
