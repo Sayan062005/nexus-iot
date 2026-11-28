@@ -1,0 +1,59 @@
+name: KiCad ERC and DRC
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'hardware/pcb/**'
+      - 'tooling/kicad-ci/**'
+      - '.github/workflows/kicad-checks.yml'
+  pull_request:
+    paths:
+      - 'hardware/pcb/**'
+      - 'tooling/kicad-ci/**'
+      - '.github/workflows/kicad-checks.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  kicad-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PCB_DIR: hardware/pcb
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install KiCad CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y kicad
+          kicad-cli version
+
+      - name: Locate unique root schematic and PCB
+        id: project
+        shell: bash
+        run: |
+          mapfile -t schematics < <(find "$PCB_DIR" -maxdepth 1 -type f -name '*.kicad_sch' | sort)
+          mapfile -t boards < <(find "$PCB_DIR" -maxdepth 1 -type f -name '*.kicad_pcb' | sort)
+          if [[ ${#schematics[@]} -ne 1 || ${#boards[@]} -ne 1 ]]; then
+            echo "Expected exactly one root .kicad_sch and one .kicad_pcb in $PCB_DIR; found ${#schematics[@]} schematic(s), ${#boards[@]} board(s)." >&2
+            exit 2
+          fi
+          echo "schematic=${schematics[0]}" >> "$GITHUB_OUTPUT"
+          echo "board=${boards[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Run ERC and DRC
+        run: |
+          chmod +x tooling/kicad-ci/run-checks.sh
+          tooling/kicad-ci/run-checks.sh "${{ steps.project.outputs.schematic }}" "${{ steps.project.outputs.board }}" build/kicad-reports
+
+      - name: Upload KiCad reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-erc-drc-reports
+          path: build/kicad-reports/
+          if-no-files-found: warn
