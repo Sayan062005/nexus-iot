@@ -1,0 +1,2 @@
+Requirement ID,Requirement,Verification method,Test setup,Instrumentation,Expected result,Acceptance limit,Actual result,Status,Evidence path,Reviewer,Board revision
+REQ-001,Example requirement - replace before use,Inspection or measurement,Describe setup,Instrument and calibration status,Expected observation,Numeric or categorical pass rule,,PLANNED,,,
