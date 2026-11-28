@@ -1,25 +1,21 @@
-# NEXUS IoT — KiCad CI runner
+# NEXUS IoT — KiCad automation
 
-This runner performs actual KiCad schematic ERC and PCB DRC using `kicad-cli`. It does not generate a schematic or route a board; it checks project files created by the design workflow or supplied by the user.
+This directory contains repeatable checks for existing KiCad projects.
 
-## Requirements
-
-- KiCad installed with `kicad-cli` available on `PATH`.
-- One root schematic (`.kicad_sch`) and one board (`.kicad_pcb`).
-- KiCad version whose `sch erc` and `pcb drc` commands support `--exit-code-violations`.
-
-## Run
+## ERC/DRC only
 
 ```bash
 ./tooling/kicad-ci/run-checks.sh path/to/root.kicad_sch path/to/board.kicad_pcb build/kicad-reports
 ```
 
-The output directory contains the KiCad version, console logs, ERC report, DRC report and a summary. The script fails closed when violation-aware exit codes are unavailable, rather than reporting a false pass.
+## Checks plus engineering release exports
 
-## GitHub Actions
+```bash
+./tooling/kicad-ci/build-release.sh path/to/root.kicad_sch path/to/board.kicad_pcb build/kicad-release
+```
 
-Copy `.github/workflows/kicad-checks.yml` into the repository root. Set `PCB_DIR` to the project directory in the workflow. It expects exactly one `.kicad_sch` and one `.kicad_pcb` in that directory; use a separate workflow/job for each board in a multi-board repository.
+The release script runs violation-aware ERC and DRC (including schematic parity), then exports BOM, schematic netlist, Gerbers, Excellon drill files and a STEP model. Exports are created only when ERC and DRC return success.
 
-## Important
+The script checks command availability and stores the KiCad version, help output, reports and release summary. It is designed to fail closed if the installed KiCad does not support the required violation-aware checks.
 
-A passing ERC/DRC does not establish electrical correctness, datasheet compliance, RF/legal compliance, thermal performance, mechanical fit or physical functionality. Review all reports and run staged bench tests before fabrication or deployment. Do not suppress violations merely to obtain a green CI result.
+**Important:** this workflow operates on an existing schematic and PCB. It does not generate a circuit, route a board, prove datasheet correctness, validate impedance/thermal/mechanical performance, or certify fabrication readiness. Inspect all outputs and obtain qualified engineering review before manufacturing.
