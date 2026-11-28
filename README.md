@@ -4,13 +4,13 @@
 
 NEXUS IoT is built to support a wide range of electronics projects—from simple adapter and breakout boards to complex analog, digital, mixed-signal, power, RF, high-speed, FPGA, embedded and industrial designs.
 
-> Current source release: **v0.6.0**. The ChatGPT plugin itself is currently a private user-scoped plugin; this public repository publishes its source files and engineering workflows. Publishing this repository does not make the ChatGPT plugin publicly installable.
+> Current source release: **v0.7.0**. The ChatGPT plugin itself is currently a private user-scoped plugin; this public repository publishes its source files and engineering workflows. Publishing this repository does not make the ChatGPT plugin publicly installable.
 
 ## Capabilities
 
 - Universal PCB design workflow across analog, digital, mixed-signal, power, RF, high-speed and embedded domains.
 - Requirements, architecture, component research, calculations, BOM, schematic, footprint and layout guidance.
-- KiCad automation workflow for ERC/DRC checks on existing project files.
+- KiCad project workflow for violation-aware ERC/DRC, BOM/netlist exports, Gerber/drill outputs and STEP export from existing project files.
 - ESP32, LoRa/LoRaWAN, sensor intelligence, IoT command-center and robotics specialist workflows.
 - Engineering validation, system integration testing, evidence tracking and safety review.
 
