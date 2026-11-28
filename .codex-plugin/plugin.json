@@ -15,7 +15,7 @@
     ]
   },
   "name": "nexus-iot",
-  "version": "0.7.0",
+  "version": "0.7.2",
   "description": "A multidisciplinary electronics engineering copilot for universal PCB design, KiCad project automation, embedded systems, RF, power electronics and hardware validation.",
   "author": {
     "name": "SAYAN ROY DEE"
@@ -33,7 +33,12 @@
     "flex PCB",
     "universal PCB design",
     "KiCad automation",
-    "PCB manufacturing outputs"
+    "PCB manufacturing outputs",
+    "hardware verification",
+    "SPICE simulation",
+    "manufacturing release",
+    "engineering traceability",
+    "PCB lifecycle"
   ],
   "skills": "./skills"
 }
